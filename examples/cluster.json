@@ -1,0 +1,40 @@
+{
+  "kind": "List",
+  "items": [
+    {
+      "kind": "Node",
+      "metadata": {"name": "gpu-node-1", "labels": {"nvidia.com/gpu.sharing-strategy": "time-slicing"}},
+      "spec": {},
+      "status": {"capacity": {"cpu": "64", "nvidia.com/gpu": "8"}}
+    },
+    {
+      "kind": "Pod",
+      "metadata": {"name": "chat-model", "namespace": "team-a"},
+      "spec": {
+        "nodeName": "gpu-node-1",
+        "securityContext": {"runAsNonRoot": true},
+        "containers": [{
+          "name": "server",
+          "image": "registry.example.com/chat@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "resources": {"limits": {"nvidia.com/gpu": "1"}}
+        }]
+      },
+      "status": {"phase": "Running"}
+    },
+    {
+      "kind": "Pod",
+      "metadata": {"name": "notebook", "namespace": "team-b"},
+      "spec": {
+        "nodeName": "gpu-node-1",
+        "volumes": [{"name": "host", "hostPath": {"path": "/"}}],
+        "containers": [{
+          "name": "jupyter",
+          "image": "registry.example.com/notebook:latest",
+          "securityContext": {"privileged": true},
+          "resources": {"limits": {"nvidia.com/gpu": "1"}}
+        }]
+      },
+      "status": {"phase": "Running"}
+    }
+  ]
+}

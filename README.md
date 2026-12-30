@@ -33,18 +33,9 @@ GPU nodes: 1  GPU pods: 2  Findings: 7
 
 ![Workflow from a read-only cluster export, through checks, to fixes and prevention](docs/architecture.svg)
 
-```mermaid
-flowchart TD
-    A[Two teams need GPUs] --> B{Do they trust each other<br/>with their data?}
-    B -- Yes --> C[Time-slicing or MPS is acceptable]
-    B -- No --> D{Does the GPU support MIG?}
-    D -- Yes --> E[MIG: separate memory and compute]
-    D -- No --> F[Whole GPUs per team]
-    E --> G{Must they also be protected<br/>from a container escape?}
-    F --> G
-    G -- Yes --> H[Separate nodes or virtual machines]
-    G -- No --> I[Shared nodes with a restricted pod profile]
-```
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fgpu-platform-security-baseline%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fgpu-platform-security-baseline%2Fmain%2Fdocs%2Fworkflow.drawio)
+
+![Choosing how teams share GPUs, as a flowchart](docs/workflow.svg)
 
 ## What it checks
 
@@ -115,7 +106,7 @@ gpu-platform-security-baseline/
 │   └── __main__.py     the command line
 ├── examples/cluster.json   a fictional export
 ├── tests/test_gpu.py
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 └── LICENSE
 ```
 
@@ -141,4 +132,4 @@ Issues and pull requests are welcome. Please leave out real cluster exports and 
 
 ## License and trademarks
 
-[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Product names are trademarks of their owners.
+[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Diagrams were made with draw.io. Product names and icons belong to their owners.
